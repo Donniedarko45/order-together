@@ -2,7 +2,7 @@
 
 - **Person:** Kirti, my sister. It is her Blinkit account.
 - **Place:** Dehradun.
-- **When:** 28 December 2026. Times not added yet.
+- **When:** I talked to her on 25 and 28 December 2026.
 
 I couldn't go out this weekend, so I picked something I could study without going out: my sister's Blinkit orders.
 
