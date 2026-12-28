@@ -15,11 +15,11 @@ test('the website adds and removes rows in data.csv', async (t) => {
   assert.equal((await (await fetch(`${site}/api/plan`)).json()).orders.length, 0);
   assert.match(await (await fetch(site)).text(), /Order together/);
 
-  const row = { date: '2026-12-01', time: '18:42', app: 'Blinkit', items: '164', fees: '38', could_wait: 'yes', what: 'milk, eggs' };
+  const row = { date: '2026-12-01', time: '18:42', app: 'Blinkit', paid: '202', fees: '38', could_wait: 'yes', what: 'milk, eggs' };
   const added = await send(row);
   assert.equal(added.status, 201);
   const [order] = (await added.json()).orders;
-  assert.equal(readFileSync(file, 'utf8'), 'date,time,app,items,fees,could_wait,what\n2026-12-01,18:42,Blinkit,164,38,yes,"milk, eggs"\n');
+  assert.equal(readFileSync(file, 'utf8'), 'date,time,app,paid,fees,could_wait,what\n2026-12-01,18:42,Blinkit,202,38,yes,"milk, eggs"\n');
 
   assert.match((await (await send(row)).json()).error, /already added this order, it is line 2/);
   const bad = await send({ ...row, time: '25:70' });
@@ -30,5 +30,5 @@ test('the website adds and removes rows in data.csv', async (t) => {
 
   assert.equal((await fetch(`${site}/api/orders/2?at=1`, { method: 'DELETE' })).status, 409);
   assert.equal((await fetch(`${site}/api/orders/${order.line}?at=${order.at}`, { method: 'DELETE' })).status, 200);
-  assert.equal(readFileSync(file, 'utf8'), 'date,time,app,items,fees,could_wait,what\n');
+  assert.equal(readFileSync(file, 'utf8'), 'date,time,app,paid,fees,could_wait,what\n');
 });
