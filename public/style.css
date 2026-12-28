@@ -1,0 +1,91 @@
+/* Brown grocery bag, white till receipt, purple rubber stamp. */
+:root {
+  color-scheme: light;
+  --bag: #cfa877; --fold: #b98f5c; --ink: #20150a; --soft: #4d3820; --line: #8f6a3d; --accent: #45259f;
+  --field: #fff8ec; --paper: #fffefb; --print: #201c17; --faint: #67625a; --rule: #cfcac0; --stamp: #4a2bb0; --tint: #f1edfb; --wrong: #a3160f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --bag: #281b0f; --fold: #3b2917; --ink: #f8ecdc; --soft: #d5bd9c; --line: #7d6243; --accent: #c0aeff; --field: #38281a;
+    --paper: #f2ebde; --tint: #e4dcf3; --wrong: #ff9d90;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bag: #281b0f; --fold: #3b2917; --ink: #f8ecdc; --soft: #d5bd9c; --line: #7d6243; --accent: #c0aeff; --field: #38281a;
+  --paper: #f2ebde; --tint: #e4dcf3; --wrong: #ff9d90;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bag); color: var(--ink); font: 17px/1.5 "IBM Plex Sans", system-ui, sans-serif; overflow-x: clip; }
+/* the cut edge at the mouth of a paper bag */
+body::before { content: ""; display: block; height: 22px; background: var(--fold); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+main { display: grid; gap: 36px; max-width: 1180px; margin: auto; padding: 14px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); }
+@media (min-width: 860px) { main { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 56px; padding: 28px 32px 72px; align-items: start; } }
+h1, h2, h3, legend, button { font-family: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 700; }
+h1, h2, h3, p { margin: 0; }
+.name { font-weight: 600; color: var(--soft); }
+h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1; letter-spacing: -.01em; margin: 6px 0 14px; text-wrap: balance; }
+#why { font-size: 19px; max-width: 34em; }
+h2 { font-size: 25px; line-height: 1.15; }
+.hint { font-size: 14px; color: var(--soft); }
+fieldset { border: 0; margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#waits { margin-top: 26px; }
+legend { font-size: 20px; padding: 0; margin-bottom: 6px; }
+.wait { display: grid; grid-template-columns: 82px minmax(0, 1fr) 62px; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-top: 1px solid var(--line); cursor: pointer; }
+.wait:last-child { border-bottom: 1px solid var(--line); }
+.wait input { position: absolute; opacity: 0; }
+.wait:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px; }
+.wait b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 22px; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--line); }
+.bar em { position: absolute; inset: 0 auto 0 8px; font: 600 13px/22px "IBM Plex Sans", system-ui, sans-serif; color: #fff; }
+.wait:has(:checked) { background: var(--fold); }
+.wait:has(:checked) .bar i { background: var(--stamp); }
+
+form { margin-top: 34px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 16px; }
+.wide { grid-column: 1 / -1; }
+label { display: block; font-weight: 600; font-size: 15px; }
+label .hint { display: block; font-weight: 400; margin-top: 4px; }
+input:not([type=radio]) { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--field); color: var(--ink); font: 17px "IBM Plex Sans", system-ui, sans-serif; }
+input::placeholder { color: var(--soft); opacity: .75; }
+.yesno { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.yesno legend { font: 600 15px "IBM Plex Sans", system-ui, sans-serif; }
+.yesno input { position: absolute; opacity: 0; }
+.yesno span { display: grid; place-items: center; min-height: 46px; border: 1px solid var(--line); border-radius: 4px; background: var(--field); font-size: 17px; cursor: pointer; }
+.yesno :checked + span { background: var(--ink); color: var(--bag); border-color: var(--ink); }
+.yesno :focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { cursor: pointer; font-size: 19px; }
+form > button { width: 100%; min-height: 52px; border: 0; border-radius: 4px; background: var(--stamp); color: #fff; }
+#status { min-height: 26px; margin-top: 8px; }
+#status.wrong { color: var(--wrong); font-weight: 600; }
+#status button { border: 0; background: none; color: inherit; font-size: inherit; text-decoration: underline; padding: 4px 8px; }
+
+.bill { background: var(--paper); color: var(--print); padding: 26px 20px 40px; font: 14px/1.4 "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+.bill h2 { font-size: 30px; }
+.bill h3 { font-size: 18px; margin: 22px 0 4px; }
+#bill-dates { color: var(--faint); }
+ol, .bill ul { list-style: none; margin: 0; padding: 0; }
+.head { margin-top: 14px; font-size: 13px; color: var(--faint); }
+.cart { border-top: 1px dashed var(--rule); padding: 8px 0; }
+.row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 48px 44px 26px; gap: 8px; align-items: start; padding: 3px 0; }
+.row > :nth-child(3), .row > :nth-child(4) { text-align: right; font-variant-numeric: tabular-nums; }
+.row small { display: block; font-size: 13px; color: var(--faint); }
+.row button { width: 34px; height: 34px; margin: -6px 0; border: 0; background: none; color: var(--faint); font: 18px/1 "IBM Plex Mono", ui-monospace, monospace; }
+.together { background: var(--tint); margin: 0 -20px; padding: 8px 20px 8px 16px; border-left: 4px solid var(--stamp); }
+.together + .together { margin-top: 6px; }
+.together .row > :nth-child(4) { text-decoration: line-through; color: var(--faint); }
+.together .sum { font-weight: 700; color: var(--stamp); }
+.together .sum > :nth-child(4) { text-decoration: none; color: inherit; }
+dl { margin: 0; border-top: 2px solid var(--print); padding-top: 12px; font-size: 16px; }
+dl div { display: flex; justify-content: space-between; gap: 12px; }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.saved { width: max-content; margin: 18px 6px 4px auto; padding: 6px 16px; border: 3px solid var(--stamp); border-radius: 6px; color: var(--stamp); font: 700 27px/1.2 "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif; transform: rotate(-3deg); }
+#problems li { padding: 3px 0; color: #a3160f; }
+#place { margin-top: 22px; color: var(--faint); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

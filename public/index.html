@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order together</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="answer">
+    <p class="name">Order together</p>
+    <h1 id="advice">Loading</h1>
+    <p id="why"></p>
+    <fieldset id="waits" hidden>
+      <legend>How long can the list wait?</legend>
+      <div id="wait-rows"></div>
+      <p class="hint" id="bars"></p>
+    </fieldset>
+
+    <form id="add" autocomplete="off">
+      <h2>Add an order</h2>
+      <div class="fields">
+        <label>Date<input id="date" type="date" required></label>
+        <label>Time<input id="time" type="time" required></label>
+        <label>App<input id="app" list="apps" placeholder="Blinkit" maxlength="30"></label>
+        <label>Items, ₹<input id="items" inputmode="decimal" placeholder="164" maxlength="9" required></label>
+        <label class="wide">All fees, ₹<input id="fees" placeholder="13 + 30" maxlength="40" required aria-describedby="fee-hint">
+          <span class="hint" id="fee-hint">Add handling, delivery, small cart, rain and surge. Leave out tips.</span></label>
+        <fieldset class="wide yesno">
+          <legend>Could it have waited a few hours?</legend>
+          <label><input type="radio" name="could_wait" value="yes" required><span>Yes</span></label>
+          <label><input type="radio" name="could_wait" value="no"><span>No</span></label>
+        </fieldset>
+        <label class="wide">What was it? (optional)<input id="what" placeholder="milk, bread" maxlength="60"></label>
+      </div>
+      <datalist id="apps"><option value="Blinkit"><option value="Zepto"><option value="Instamart"><option value="BigBasket"><option value="Zomato"><option value="Swiggy"></datalist>
+      <button type="submit">Add order</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="bill" aria-labelledby="bill-title">
+    <h2 id="bill-title">No orders yet</h2>
+    <p id="bill-dates"></p>
+    <p class="row head" id="heads" hidden><span>When</span><span>What</span><span>Items</span><span>Fees</span></p>
+    <ol id="carts"></ol>
+    <dl id="totals" hidden>
+      <div><dt>Items</dt><dd id="items-total"></dd></div>
+      <div><dt>Fees paid</dt><dd id="paid"></dd></div>
+      <div><dt>Fees this way</dt><dd id="together"></dd></div>
+      <div class="saved"><dt>Saved</dt><dd id="saved"></dd></div>
+    </dl>
+    <div id="skipped" hidden><h3>Skipped rows</h3><ul id="problems"></ul></div>
+    <p id="place"></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

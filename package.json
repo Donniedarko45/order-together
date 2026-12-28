@@ -1,0 +1,13 @@
+{
+  "name": "order-together",
+  "version": "1.0.0",
+  "description": "Shows how long to keep a shopping list before ordering, so small delivery-app orders stop costing extra fees",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "answer": "node cli.js",
+    "test": "node --test"
+  }
+}
