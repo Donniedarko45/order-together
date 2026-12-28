@@ -18,7 +18,7 @@ Not added yet.
 
 ## What surprised me
 
-Not added yet.
+Her orders, and how frequently she needs daily essentials.
 
 ## How I collected data.csv
 
