@@ -1,10 +1,10 @@
 # Many small orders, many small fees
 
-**Person:** my sister (name not added yet). She orders groceries on Blinkit.
+**Person:** Kirti, my sister, in Dehradun. She orders groceries on Blinkit.
 
 ## The problem in 5 lines
 
-1. My sister buys groceries on Blinkit, often just a few things at a time. Her last order was on 24 December at 7:12 pm: four things for ₹249.
+1. Kirti buys groceries on Blinkit, often just a few things at a time. Her last order was on 24 December at 7:12 pm: four things for ₹249.
 2. Every order pays its own handling charge, and sometimes a surge charge too. On 17 May she paid ₹41 in fees on ₹343 of items.
 3. On 20 October she ordered at 11:26 am and again at 1:09 pm, and paid the handling charge twice.
 4. Each bill shows only its own fees. Nothing shows what they add up to, or which orders could have gone together.

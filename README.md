@@ -1,6 +1,6 @@
 # Order together
 
-My sister buys groceries on Blinkit, often just a few things at a time. Every order pays its own fees.
+My sister Kirti buys groceries on Blinkit, often just a few things at a time. Every order pays its own fees.
 
 This tool reads her past orders and says how long to keep a shopping list before ordering, so the fees are paid once.
 
@@ -14,7 +14,7 @@ node server.js     starts the website at http://localhost:3000
 node --test        runs the tests
 ```
 
-## The answer for my sister
+## The answer for Kirti
 
 ```
 Order as you do now.
@@ -33,7 +33,7 @@ none       24       ₹317     ₹0
 
 ![The website with her orders](screenshot.png)
 
-She can keep ordering the way she does now. The fees are small: ₹11 to ₹13 for handling, and delivery was free on every bill I opened, even with only ₹185 of items. Only two of her 24 orders could have been joined.
+She can keep ordering the way she does now. The fees are small: ₹11 to ₹13 for handling, and delivery was free on every bill I opened, even with only ₹185 of items. Only two of her 24 orders could have been joined: the ones on 20 October, when she forgot some products and ordered again.
 
 The biggest fee was a ₹30 surge charge on 17 May. That one charge is more than the ₹12 that waiting would have saved since May.
 
@@ -65,7 +65,7 @@ The numbers that decide the advice are at the top of `lib/plan.js`.
 ## What it gets wrong
 
 - I opened only 8 of the 24 bills. The other fees are guesses, and a surge charge on one of those bills would be missed.
-- `could_wait` is a guess from the items. An order with anything fresh in it (milk, bread, curd, paneer, vegetables, fruit) is "no", and the rest are "yes". The advice is the same even if every order could have waited.
+- Kirti confirmed the nine orders marked "yes" in `could_wait`. The 15 marked "no" are still a guess: they have something fresh in them (milk, bread, curd, paneer, vegetables or fruit). The advice is the same even if every order could have waited.
 - The order list shows only the first few items, so I may have missed something fresh in the bigger orders.
 - One order between 8 and 12 September is missing. It was cut off in my screenshots.
 - It assumes everything on the list can be bought from one app at the same price later.
