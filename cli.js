@@ -15,14 +15,20 @@ if (plan.problems.length) console.log('');
 
 if (!plan.total) {
   console.log('No orders to work with yet. Add some to data.csv.');
+} else if (!plan.total.bills) {
+  console.log('No fees to work with yet. Open a bill and add its fees to data.csv.');
 } else {
   const { total, tries, suggested } = plan;
   const best = tries.find((result) => result.hours === suggested);
   console.log(plan.advice);
-  console.log(`${plan.orders.length} orders from ${date(total.first)} to ${date(total.last)} cost ${rupees(total.fees)} in fees, on ${rupees(total.items)} of items.`);
+  const guesses = plan.orders.length - total.bills;
+  console.log(`${plan.orders.length} orders from ${date(total.first)} to ${date(total.last)}. ${guesses ? 'About ' : ''}${rupees(total.fees)} of the ${rupees(total.paid)} paid was fees.`);
+  if (guesses) console.log(`Bills opened: ${total.bills}. The fees of the other ${guesses} orders are guesses.`);
   if (suggested > 0) {
     const saving = total.longEnough ? `${rupees(best.perMonth)} saved a month` : `${rupees(best.saved)} saved`;
     console.log(`Ordering this way would have been ${best.carts.length} orders and about ${rupees(best.fees)}. That is about ${saving}.`);
+  } else if (total.longEnough) {
+    console.log(`Waiting would save ${rupees(total.most)} a month at most. That is not worth it.`);
   } else {
     console.log('Waiting would not save enough to be worth it.');
   }
