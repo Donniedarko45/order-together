@@ -1,1 +1,25 @@
-date,time,app,items,fees,could_wait,what
+date,time,app,paid,fees,could_wait,what
+2026-05-07,20:27,Blinkit,660,11,yes,"dried flowers, laptop stand, chocolate"
+2026-05-17,17:39,Blinkit,384,41,yes,"chocolate, ice cream, room freshener, 1 more"
+2026-06-01,07:49,Blinkit,547,11,no,"pens, notebook, glue, curd, bananas, 2 more"
+2026-07-18,09:23,Blinkit,1005,,yes,"gifts, chocolate, 3 more"
+2026-07-26,08:54,Blinkit,626,,no,"paneer, butter, sweet corn, milk, 4 more"
+2026-08-15,16:49,Blinkit,564,,no,"coffee, milk, paneer, chocolate, 3 more"
+2026-09-08,19:58,Blinkit,340,,yes,"mouse trap, chips, noodles"
+2026-09-12,13:29,Blinkit,312,,yes,chocolate
+2026-09-30,11:11,Blinkit,189,,no,"milk, charging cable"
+2026-10-08,11:00,Blinkit,356,,no,"masala, tomatoes, onions, paneer, 3 more"
+2026-10-14,20:42,Blinkit,536,,no,"fruit, chocolate, 4 more"
+2026-10-18,15:18,Blinkit,304,12,no,"crackers, sooji, bread, bhujia"
+2026-10-20,11:26,Blinkit,200,12,yes,"besan, personal care"
+2026-10-20,13:09,Blinkit,276,12,no,"corn flour, curry leaves, coriander, cake, pens"
+2026-10-27,17:22,Blinkit,283,,yes,"crackers, personal care"
+2026-11-01,10:29,Blinkit,262,,yes,"noodles, crackers"
+2026-11-08,19:10,Blinkit,281,13,no,"paneer, coriander, chickpeas"
+2026-11-10,11:03,Blinkit,198,13,no,"milk, bread, bhujia"
+2026-11-18,08:35,Blinkit,212,,no,"milk, bread"
+2026-11-23,09:39,Blinkit,332,,no,"bread, crackers, milk"
+2026-11-29,16:11,Blinkit,498,,no,"paneer, bread, pasta, coriander, 5 more"
+2026-12-02,13:27,Blinkit,521,,no,"capsicum, bread, sweet corn, 5 more"
+2026-12-13,12:57,Blinkit,334,,yes,clothes
+2026-12-24,19:12,Blinkit,249,,no,"soya chunks, curry leaves, paneer, masala"
